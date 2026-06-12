@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Brohi Balochistan Restaurant. Find our location in Latifabad Hyderabad, dial our phone numbers, message us on WhatsApp, or send a reservation inquiry.">
+    <title>Contact Us | Brohi Balochistan Restaurant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header id="main-header" class="scrolled">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-main">Brohi Balochistan</span>
+                <span class="logo-sub">Restaurant</span>
+            </a>
+            
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="menu.html" class="nav-link">Menu</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link active">Contact</a></li>
+                    <li><button class="btn-nav" onclick="window.location.href='menu.html'">Order Now</button></li>
+                </ul>
+            </nav>
+
+            <button class="hamburger" id="hamburger-menu" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner" style="background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1920&q=80');">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Get In Touch</span>
+                <h2 class="section-title">Contact Us</h2>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page Content -->
+    <section style="padding: 4rem 0;">
+        <div class="container">
+            
+            <div class="contact-grid">
+                <!-- Contact Information Column -->
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fa-solid fa-map-location-dot fa-2x"></i></div>
+                        <div class="contact-details">
+                            <h3>Address</h3>
+                            <p>Brohi Restaurant BBQ, C Street, Latifabad Unit 6, Latifabad, Hyderabad, 71000, Pakistan</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fa-solid fa-phone fa-2x"></i></div>
+                        <div class="contact-details">
+                            <h3>Phone Numbers</h3>
+                            <p><a href="tel:+923001234567">+92 300 1234567</a></p>
+                            <p><a href="tel:+923219876543">+92 321 9876543</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fa-brands fa-whatsapp fa-2x"></i></div>
+                        <div class="contact-details">
+                            <h3>WhatsApp Support</h3>
+                            <p><a href="https://wa.me/923007654321" target="_blank">+92 300 7654321 (Order & Delivery)</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fa-regular fa-clock fa-2x"></i></div>
+                        <div class="contact-details">
+                            <h3>Opening Hours</h3>
+                            <p><strong>Monday - Thursday:</strong> 4:00 PM - 1:00 AM</p>
+                            <p><strong>Friday - Sunday:</strong> 12:00 PM - 2:00 AM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form Column -->
+                <div class="contact-form-container">
+                    <h3 style="font-family: var(--font-heading); font-size:1.5rem; margin-bottom:1.5rem; color: var(--accent-gold);">Send Inquiry</h3>
+                    <form action="#" method="POST" onsubmit="alert('Thank you for your message! We will get back to you shortly.'); return false;">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="Enter name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email / Phone</label>
+                            <input type="text" id="email" class="form-control" placeholder="Enter contact detail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" class="form-control" placeholder="Table reservation, feedback..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" class="form-control" rows="5" placeholder="Write message..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Embedded Google Map -->
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3604.835160803407!2d68.34960309999999!3d25.3768822!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x394c70a0df6504a7%3A0xc4802c63eb1e0dbb!2sLatifabad%20Unit%206%20Latifabad%2C%20Hyderabad%2C%20Sindh%2C%20Pakistan!5e0!3m2!1sen!2s!4v1680000000000!5m2!1sen!2s" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/923007654321" class="whatsapp-float" target="_blank" aria-label="Chat with us on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h2>Brohi Balochistan</h2>
+                <p>Enjoy the rich texture of authentic slow-roasted meats, premium curries, and fire-grilled BBQ plates crafted by regional chefs.</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="admin.html">Admin Console</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Opening Hours</h3>
+                <ul>
+                    <li>Monday - Thursday: 4:00 PM - 1:00 AM</li>
+                    <li>Friday - Sunday: 12:00 PM - 2:00 AM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Brohi Balochistan Restaurant. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Brohi Restaurant BBQ Management Console. Manage menu items, prices, descriptions, and images.">
+    <title>Admin Dashboard | Brohi Restaurant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .admin-container {
+            margin-top: 3rem;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+        }
+        .admin-header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            color: var(--text-primary);
+        }
+        .admin-table th, .admin-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .admin-table th {
+            color: var(--accent-gold);
+            font-family: var(--font-heading);
+            font-weight: 600;
+        }
+        .admin-table tr:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+        .admin-img-preview {
+            width: 60px;
+            height: 45px;
+            border-radius: 4px;
+            object-fit: cover;
+        }
+        .admin-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .btn-sm {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .btn-edit {
+            background-color: var(--accent-gold);
+            color: var(--bg-primary);
+        }
+        .btn-edit:hover {
+            background-color: var(--accent-gold-hover);
+        }
+        .btn-delete {
+            background-color: var(--primary-red);
+            color: var(--text-primary);
+        }
+        .btn-delete:hover {
+            background-color: var(--primary-red-hover);
+        }
+        /* Modal Form */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+        .modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            background-color: var(--bg-card);
+            border: 1px solid var(--accent-gold);
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            position: relative;
+        }
+        .modal-title {
+            font-family: var(--font-heading);
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header id="main-header" class="scrolled">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-main">Brohi Balochistan</span>
+                <span class="logo-sub">Restaurant</span>
+            </a>
+            
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="menu.html" class="nav-link">Menu</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li><a href="admin.html" class="nav-link active"><i class="fa-solid fa-gears"></i> Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner" style="background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1920&q=80');">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Management Console</span>
+                <h2 class="section-title">Admin Dashboard</h2>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Work Area -->
+    <section style="padding: 3rem 0;">
+        <div class="container">
+            <div class="admin-container">
+                <div class="admin-header-actions">
+                    <h3 style="font-family: var(--font-heading); font-size:1.6rem;">Menu Management</h3>
+                    <div>
+                        <button class="btn btn-primary" onclick="openAddModal()"><i class="fa-solid fa-plus"></i> Add New Item</button>
+                        <button class="btn btn-outline" onclick="resetToDefault()" style="margin-left: 0.5rem;"><i class="fa-solid fa-rotate-left"></i> Reset Defaults</button>
+                    </div>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Item Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-table-body">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Form (Add/Edit) -->
+    <div class="modal" id="item-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h3 class="modal-title" id="modal-title-text">Add Menu Item</h3>
+            <form id="item-form" onsubmit="saveItem(event)">
+                <input type="hidden" id="item-id">
+                <div class="form-group">
+                    <label for="item-name">Item Name</label>
+                    <input type="text" id="item-name" class="form-control" required placeholder="e.g. Special Sajji">
+                </div>
+                <div class="form-group">
+                    <label for="item-category">Category</label>
+                    <select id="item-category" class="form-control" style="background-color: var(--bg-primary); color: white;">
+                        <option value="desi-murgha">Desi Murgha</option>
+                        <option value="chicken">Chicken</option>
+                        <option value="mutton">Mutton</option>
+                        <option value="bbq">BBQ</option>
+                        <option value="fish">Fish</option>
+                        <option value="daal">Daal</option>
+                        <option value="others">Sides & Drinks</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="item-price">Price (Rs.)</label>
+                    <input type="number" id="item-price" class="form-control" required placeholder="e.g. 1500">
+                </div>
+                <div class="form-group">
+                    <label for="item-image">Image URL</label>
+                    <input type="text" id="item-image" class="form-control" required placeholder="Unsplash URL or local path">
+                </div>
+                <div class="form-group">
+                    <label for="item-desc">Description</label>
+                    <textarea id="item-desc" class="form-control" rows="3" required placeholder="Dish ingredients, texture..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="fa-solid fa-save"></i> Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script to handle dynamic Admin edits -->
+    <script>
+        // Default seed data
+        const seedMenu = [
+            { id: 1, name: "Special Desi Murgha (Zinda)", price: 2200, category: "desi-murgha", desc: "Freshly prepared organic free-range chicken, cooked to order in a classic rich gravy.", img: "https://images.unsplash.com/photo-1598515214211-89d3e73ae83b?auto=format&fit=crop&w=600&q=80" },
+            { id: 2, name: "Desi Murgha White", price: 2400, category: "desi-murgha", desc: "Organic chicken simmered in a velvet white yogurt sauce with black pepper and cream.", img: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80" },
+            { id: 3, name: "Desi Murgha Green", price: 2400, category: "desi-murgha", desc: "A spicy, aromatic green curry base made with fresh coriander, mint, and green chilies.", img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80" },
+            { id: 4, name: "Desi Murgha Brown", price: 2300, category: "desi-murgha", desc: "Traditionally slow-cooked in a robust brown caramelized onion and tomato gravy.", img: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80" },
+            { id: 5, name: "Desi Murgha Angara with Rice", price: 2600, category: "desi-murgha", desc: "Spicy, charcoal-infused chicken gravy served with a side of aromatic Basmati rice.", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80" },
+            { id: 6, name: "Chicken Karahi", price: 1450, category: "chicken", desc: "Classic bone-in chicken wok-seared with tomatoes, fresh garlic, ginger, and spices.", img: "https://images.unsplash.com/photo-1601050690597-df056fb4ce78?auto=format&fit=crop&w=600&q=80" },
+            { id: 7, name: "Chicken Karahi White", price: 1550, category: "chicken", desc: "Mildly spiced chicken Karahi cooked in a velvety cream and yogurt base.", img: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80" },
+            { id: 8, name: "Chicken Karahi Brown", price: 1500, category: "chicken", desc: "Classic brown sauce Karahi featuring pan-roasted onions and deep spices.", img: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80" },
+            { id: 9, name: "Chicken Karahi Green", price: 1550, category: "chicken", desc: "Stir-fried chicken in a blend of green chilies, coriander, and native spices.", img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80" },
+            { id: 10, name: "Chicken Karahi Makhni", price: 1650, category: "chicken", desc: "Cooked in pure butter for a rich, aromatic, and extra smooth texture.", img: "https://images.unsplash.com/photo-1601050690597-df056fb4ce78?auto=format&fit=crop&w=600&q=80" },
+            { id: 11, name: "Chicken Pakora", price: 850, category: "chicken", desc: "Deep-fried battered chicken strips seasoned with coriander seeds and chili flakes.", img: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=80" },
+            { id: 12, name: "Chicken Angara with Rice", price: 1750, category: "chicken", desc: "Charcoal-smoked hot chicken dish served over hot steamed rice.", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80" },
+            { id: 13, name: "Mutton Karahi", price: 2200, category: "mutton", desc: "Premium cuts of mutton wok-seared with tomato broth, ginger juliennes, and spices.", img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" },
+            { id: 14, name: "Mutton Pakora", price: 1200, category: "mutton", desc: "Deep-fried battered mutton pieces infused with crushed local spices.", img: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=80" },
+            { id: 15, name: "Mutton White", price: 2400, category: "mutton", desc: "Rich mutton chunks cooked in a creamy white gravy with black pepper.", img: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80" },
+            { id: 16, name: "Mutton Brown", price: 2300, category: "mutton", desc: "Slow-simmered mutton in traditional dark brown spice sauce.", img: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80" },
+            { id: 17, name: "Mutton Green", price: 2400, category: "mutton", desc: "Tender mutton pieces prepared in an aromatic fresh herb green paste gravy.", img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80" },
+            { id: 18, name: "Mutton Karahi Makhni", price: 2500, category: "mutton", desc: "Mutton wok-cooked in pure creamery butter for unmatched velvety finish.", img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" },
+            { id: 19, name: "Mutton Namkeen", price: 2300, category: "mutton", desc: "Authentic salt-cured tender mutton cooked in its own fat with green chilies.", img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" },
+            { id: 20, name: "Mutton Dumpukh with Rice", price: 2800, category: "mutton", desc: "Rich slow-steamed mutton served over saffron rice, extremely tender.", img: "https://images.unsplash.com/photo-1543339308-43e59d6b73a6?auto=format&fit=crop&w=600&q=80" },
+            { id: 21, name: "Mutton Qeema", price: 1600, category: "mutton", desc: "Minced mutton sautéed with onions, green chilies, and hand-ground spices.", img: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80" },
+            { id: 22, name: "Mutton Sajji", price: 2600, category: "mutton", desc: "A premium cultural specialty: slow-roasted joint meat seasoned with rock salt.", img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" },
+            { id: 23, name: "Chicken Masala Tikka", price: 320, category: "bbq", desc: "Classic bone-in quarter chicken marinated in fiery red spices and charcoal grilled.", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80" },
+            { id: 24, name: "Chicken Malai Tikka", price: 380, category: "bbq", desc: "Juicy skewers grilled on hot charcoal, coated with a luxury cream marinade.", img: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=80" },
+            { id: 25, name: "Chicken Drum Stick Plate", price: 650, category: "bbq", desc: "Tender chicken drumsticks charcoal finished with signature spice rubs.", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80" },
+            { id: 26, name: "Chicken Malai Boti Plate", price: 750, category: "bbq", desc: "Creamy, melt-in-your-mouth boneless chicken cubes infused with white pepper and cardamoms.", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80" },
+            { id: 27, name: "Chicken Reshmi Kabab Plate", price: 780, category: "bbq", desc: "Finely minced skewered chicken mixed with fresh cream and coriander.", img: "https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=600&q=80" },
+            { id: 28, name: "Chicken Gola Kabab Plate", price: 720, category: "bbq", desc: "Soft, circular grilled chicken spheres, flavored with hot spices.", img: "https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=600&q=80" },
+            { id: 29, name: "Chicken Green Boti Plate", price: 750, category: "bbq", desc: "Spicy marinated boneless chicken cubes with mint and coriander coating.", img: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=80" },
+            { id: 30, name: "Chicken Spicy Boti Plate", price: 740, category: "bbq", desc: "Fire-grilled chicken bots rubbed with crushed red chilies and lemon juice.", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80" },
+            { id: 31, name: "Brohi Special Chicken Gola Kabab", price: 850, category: "bbq", desc: "Chef's secret recipe: extra soft chicken gola kabab stuffed with green spices.", img: "https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=600&q=80" },
+            { id: 32, name: "BBQ Platter", price: 2800, category: "bbq", desc: "A luxury selection of Malai Boti, Reshmi Kabab, Gola Kabab, and Tikka cuts.", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80" },
+            { id: 33, name: "Fish Raho", price: 1600, category: "fish", desc: "Crispy golden-fried local river fish marinated with special Brohi spices.", img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80" },
+            { id: 34, name: "Daal Makhni", price: 600, category: "daal", desc: "Black lentils slow-cooked overnight with heavy butter and fresh spices.", img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80" },
+            { id: 35, name: "Daal Fry", price: 500, category: "daal", desc: "Yellow lentils fried with garlic cloves, cumin seeds, and green chilies in butter.", img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80" },
+            { id: 36, name: "Raita", price: 100, category: "others", desc: "Fresh cooling yogurt mixed with subtle salt and roasted cumin powder.", img: "https://images.unsplash.com/photo-1571244856341-4f3dd95db36e?auto=format&fit=crop&w=600&q=80" },
+            { id: 37, name: "Salad", price: 100, category: "others", desc: "Crisp sliced cucumbers, fresh tomatoes, carrots, and onions.", img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80" },
+            { id: 38, name: "Special Raita", price: 150, category: "others", desc: "Spiced yogurt combined with fresh mint paste and green chili hints.", img: "https://images.unsplash.com/photo-1571244856341-4f3dd95db36e?auto=format&fit=crop&w=600&q=80" },
+            { id: 39, name: "Special Salad", price: 150, category: "others", desc: "Traditional kachumar salad with lemon juice, black pepper, and coriander.", img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80" },
+            { id: 40, name: "Cold Drink", price: 100, category: "others", desc: "Chilled carbonated soft drinks (coke, sprite, fanta).", img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80" },
+            { id: 41, name: "Water", price: 80, category: "others", desc: "Pure bottled drinking mineral water.", img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80" },
+            { id: 42, name: "Naan", price: 60, category: "others", desc: "Fluffy clay-tandoor flatbread brushed with butter and sesame seeds.", img: "https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=600&q=80" },
+            { id: 43, name: "Chapati", price: 40, category: "others", desc: "Whole wheat flatbread cooked on hot iron griddles.", img: "https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=600&q=80" },
+            { id: 44, name: "Chai", price: 120, category: "others", desc: "Authentic Pakistani milk tea slow-brewed with cardamom.", img: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80" }
+        ];
+
+        let menuItems = [];
+
+        function loadItems() {
+            const data = localStorage.getItem('brohi_menu_items');
+            if (data) {
+                menuItems = JSON.parse(data);
+            } else {
+                menuItems = [...seedMenu];
+                localStorage.setItem('brohi_menu_items', JSON.stringify(menuItems));
+            }
+            renderTable();
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('admin-table-body');
+            tbody.innerHTML = '';
+            
+            menuItems.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><img src="${item.img}" class="admin-img-preview" alt="${item.name}"></td>
+                    <td style="font-weight: 500;">${item.name}</td>
+                    <td style="text-transform: capitalize;">${item.category.replace('-', ' ')}</td>
+                    <td style="color: var(--accent-gold); font-weight:700;">Rs. ${item.price}</td>
+                    <td style="font-size:0.85rem; color:var(--text-secondary); max-width: 250px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${item.desc}</td>
+                    <td>
+                        <div class="admin-actions">
+                            <button class="btn btn-sm btn-edit" onclick="openEditModal(${item.id})"><i class="fa-solid fa-pen"></i> Edit</button>
+                            <button class="btn btn-sm btn-delete" onclick="deleteItem(${item.id})"><i class="fa-solid fa-trash"></i> Delete</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function openAddModal() {
+            document.getElementById('modal-title-text').textContent = 'Add Menu Item';
+            document.getElementById('item-id').value = '';
+            document.getElementById('item-form').reset();
+            document.getElementById('item-modal').classList.add('active');
+        }
+
+        function openEditModal(id) {
+            const item = menuItems.find(x => x.id === id);
+            if (!item) return;
+            
+            document.getElementById('modal-title-text').textContent = 'Edit Menu Item';
+            document.getElementById('item-id').value = item.id;
+            document.getElementById('item-name').value = item.name;
+            document.getElementById('item-category').value = item.category;
+            document.getElementById('item-price').value = item.price;
+            document.getElementById('item-image').value = item.img;
+            document.getElementById('item-desc').value = item.desc;
+            
+            document.getElementById('item-modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('item-modal').classList.remove('active');
+        }
+
+        function saveItem(e) {
+            e.preventDefault();
+            const idVal = document.getElementById('item-id').value;
+            const newItem = {
+                name: document.getElementById('item-name').value,
+                category: document.getElementById('item-category').value,
+                price: parseInt(document.getElementById('item-price').value),
+                img: document.getElementById('item-image').value,
+                desc: document.getElementById('item-desc').value
+            };
+
+            if (idVal) {
+                // Edit
+                const index = menuItems.findIndex(x => x.id === parseInt(idVal));
+                if (index !== -1) {
+                    newItem.id = parseInt(idVal);
+                    menuItems[index] = newItem;
+                }
+            } else {
+                // Add
+                newItem.id = menuItems.length > 0 ? Math.max(...menuItems.map(x => x.id)) + 1 : 1;
+                menuItems.push(newItem);
+            }
+
+            localStorage.setItem('brohi_menu_items', JSON.stringify(menuItems));
+            closeModal();
+            renderTable();
+        }
+
+        function deleteItem(id) {
+            if (confirm('Are you sure you want to delete this menu item?')) {
+                menuItems = menuItems.filter(x => x.id !== id);
+                localStorage.setItem('brohi_menu_items', JSON.stringify(menuItems));
+                renderTable();
+            }
+        }
+
+        function resetToDefault() {
+            if (confirm('Are you sure you want to reset all edits back to defaults?')) {
+                localStorage.removeItem('brohi_menu_items');
+                loadItems();
+            }
+        }
+
+        window.onload = loadItems;
+    </script>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h2>Brohi Balochistan</h2>
+                <p>Enjoy the rich texture of authentic slow-roasted meats, premium curries, and fire-grilled BBQ plates crafted by regional chefs.</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="admin.html">Admin</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Opening Hours</h3>
+                <ul>
+                    <li>Monday - Thursday: 4:00 PM - 1:00 AM</li>
+                    <li>Friday - Sunday: 12:00 PM - 2:00 AM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Brohi Balochistan Restaurant. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

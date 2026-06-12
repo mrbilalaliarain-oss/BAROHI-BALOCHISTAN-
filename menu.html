@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore our rich traditional food selections. From slow-roasted Mutton Sajji to spicy Chicken Karahi, specialty Desi Murgha dishes, and classic Pakistani BBQ platters.">
+    <title>Menu | Brohi Balochistan Restaurant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header id="main-header" class="scrolled">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-main">Brohi Balochistan</span>
+                <span class="logo-sub">Restaurant</span>
+            </a>
+            
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="menu.html" class="nav-link active">Menu</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li><button class="btn-nav" onclick="window.location.href='menu.html'">Order Now</button></li>
+                </ul>
+            </nav>
+
+            <button class="hamburger" id="hamburger-menu" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner" style="background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1920&q=80');">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Culinary Masterpieces</span>
+                <h2 class="section-title">Our Menu</h2>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Section -->
+    <section style="padding: 4rem 0;">
+        <div class="container">
+
+            <!-- Category Filters -->
+            <div class="menu-filters">
+                <button class="filter-btn active" data-filter="all">All Dishes</button>
+                <button class="filter-btn" data-filter="desi-murgha">Desi Murgha</button>
+                <button class="filter-btn" data-filter="chicken">Chicken</button>
+                <button class="filter-btn" data-filter="mutton">Mutton</button>
+                <button class="filter-btn" data-filter="bbq">BBQ</button>
+                <button class="filter-btn" data-filter="fish">Fish</button>
+                <button class="filter-btn" data-filter="daal">Daal</button>
+                <button class="filter-btn" data-filter="others">Sides & Drinks</button>
+            </div>
+
+            <!-- Menu Listing Grid -->
+            <div class="menu-grid">
+                <!-- Items are populated dynamically from localStorage via script.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/923007654321" class="whatsapp-float" target="_blank" aria-label="Chat with us on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h2>Brohi Balochistan</h2>
+                <p>Enjoy the rich texture of authentic slow-roasted meats, premium curries, and fire-grilled BBQ plates crafted by regional chefs.</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="admin.html">Admin Console</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Opening Hours</h3>
+                <ul>
+                    <li>Monday - Thursday: 4:00 PM - 1:00 AM</li>
+                    <li>Friday - Sunday: 12:00 PM - 2:00 AM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Brohi Balochistan Restaurant. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

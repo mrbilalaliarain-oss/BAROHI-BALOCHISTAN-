@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View our premium food presentation. BBQ grills, clay tandoors, authentic Desi Murgha curries, luxury restaurant interior and our family dining halls.">
+    <title>Gallery | Brohi Balochistan Restaurant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header id="main-header" class="scrolled">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-main">Brohi Balochistan</span>
+                <span class="logo-sub">Restaurant</span>
+            </a>
+            
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="menu.html" class="nav-link">Menu</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li><button class="btn-nav" onclick="window.location.href='menu.html'">Order Now</button></li>
+                </ul>
+            </nav>
+
+            <button class="hamburger" id="hamburger-menu" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner" style="background-image: url('https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&w=1920&q=80');">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Visual Showcase</span>
+                <h2 class="section-title">Photo Gallery</h2>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section style="padding: 4rem 0;">
+        <div class="container">
+
+            <!-- Masonry Grid -->
+            <div class="gallery-grid">
+                <!-- BBQ dish -->
+                <div class="gallery-item tall">
+                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80" alt="Authentic Charcoal BBQ Platter">
+                    <div class="gallery-overlay">
+                        <div class="gallery-overlay-icon"><i class="fa-solid fa-maximize"></i></div>
+                    </div>
+                </div>
+
+                <!-- Karahi dish -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1601050690597-df056fb4ce78?auto=format&fit=crop&w=600&q=80" alt="Sizzling Chicken Karahi">
+                    <div class="gallery-overlay">
+                        <div class="gallery-overlay-icon"><i class="fa-solid fa-maximize"></i></div>
+                    </div>
+                </div>
+
+                <!-- Interior -->
+                <div class="gallery-item wide">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80" alt="Brohi Luxury Restaurant Interior">
+                    <div class="gallery-overlay">
+                        <div class="gallery-overlay-icon"><i class="fa-solid fa-maximize"></i></div>
+                    </div>
+                </div>
+
+                <!-- Mutton Specialty -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Traditional Mutton Sajji Feast">
+                    <div class="gallery-overlay">
+                        <div class="gallery-overlay-icon"><i class="fa-solid fa-maximize"></i></div>
+                    </div>
+                </div>
+
+                <!-- Desi Murgha Dish -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1598515214211-89d3e73ae83b?auto=format&fit=crop&w=600&q=80" alt="Organic Desi Murgha Brown Gravy">
+                    <div class="gallery-overlay">
+                        <div class="gallery-overlay-icon"><i class="fa-solid fa-maximize"></i></div>
+                    </div>
+                </div>
+
+                <!-- Fish Dish -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80" alt="Crispy Fried Raho Fish">
+                    <div class="gallery-overlay">
+                        <div class="gallery-overlay-icon"><i class="fa-solid fa-maximize"></i></div>
+                    </div>
+                </div>
+
+                <!-- Family Dining Area -->
+                <div class="gallery-item wide">
+                    <img src="https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&w=1200&q=80" alt="Premium Family Seating Hall">
+                    <div class="gallery-overlay">
+                        <div class="gallery-overlay-icon"><i class="fa-solid fa-maximize"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightbox-close">&times;</button>
+        <div class="lightbox-content">
+            <img src="" alt="" class="lightbox-img" id="lightbox-img">
+        </div>
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/923007654321" class="whatsapp-float" target="_blank" aria-label="Chat with us on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h2>Brohi Balochistan</h2>
+                <p>Enjoy the rich texture of authentic slow-roasted meats, premium curries, and fire-grilled BBQ plates crafted by regional chefs.</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Opening Hours</h3>
+                <ul>
+                    <li>Monday - Thursday: 4:00 PM - 1:00 AM</li>
+                    <li>Friday - Sunday: 12:00 PM - 2:00 AM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Brohi Balochistan Restaurant. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Welcome to Brohi Balochistan Restaurant, Hyderabad. Taste the premium, authentic Balochi Sajji, Desi Murgha, Chicken Karahi, BBQ Platter, and traditional Pakistani cuisine.">
+    <title>Brohi Balochistan Restaurant | Authentic Balochi & Pakistani Flavors</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header id="main-header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-main">Brohi Balochistan</span>
+                <span class="logo-sub">Restaurant</span>
+            </a>
+            
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="index.html" class="nav-link active">Home</a></li>
+                    <li><a href="menu.html" class="nav-link">Menu</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li><button class="btn-nav" onclick="window.location.href='menu.html'">Order Now</button></li>
+                </ul>
+            </nav>
+
+            <button class="hamburger" id="hamburger-menu" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home-hero" style="background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1920&q=80');">
+        <div class="hero-content animate-fade-in">
+            <span class="hero-tagline">Welcome to Brohi Balochistan Restaurant</span>
+            <h1 class="hero-title">Authentic Balochi & <span>Pakistani Flavors</span></h1>
+            <p class="hero-desc">Indulge in a premium, culturally-rich dining experience featuring traditional slow-cooking recipes, direct from the heart of Balochistan. Seasoned to perfection.</p>
+            <div class="hero-actions">
+                <a href="menu.html" class="btn btn-primary"><i class="fa-solid fa-utensils"></i> View Menu</a>
+                <a href="contact.html" class="btn btn-outline"><i class="fa-solid fa-phone"></i> Order Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Dishes Section -->
+    <section id="featured-dishes">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Chef's Recommendations</span>
+                <h2 class="section-title">Our Featured Dishes</h2>
+            </div>
+            <div class="featured-grid">
+                <!-- Sajji -->
+                <div class="dish-card">
+                    <div class="dish-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" alt="Mutton Sajji" class="dish-img">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-title">Mutton Sajji</h3>
+                        <p class="dish-desc">Traditional slow-roasted lamb shank seasoned with mountain salt and authentic Balochi spices.</p>
+                    </div>
+                </div>
+                <!-- Chicken Karahi -->
+                <div class="dish-card">
+                    <div class="dish-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1601050690597-df056fb4ce78?auto=format&fit=crop&w=800&q=80" alt="Chicken Karahi" class="dish-img">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-title">Chicken Karahi</h3>
+                        <p class="dish-desc">Succulent chicken cooked in a traditional iron wok with fresh tomatoes, green chilies, and ginger.</p>
+                    </div>
+                </div>
+                <!-- BBQ Platter -->
+                <div class="dish-card">
+                    <div class="dish-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" alt="BBQ Platter" class="dish-img">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-title">BBQ Platter</h3>
+                        <p class="dish-desc">An assortment of fiery charcoal-grilled Malai Boti, Reshmi Kabab, and Masala Tikka.</p>
+                    </div>
+                </div>
+                <!-- Desi Murgha -->
+                <div class="dish-card">
+                    <div class="dish-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1598515214211-89d3e73ae83b?auto=format&fit=crop&w=800&q=80" alt="Desi Murgha" class="dish-img">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-title">Desi Murgha</h3>
+                        <p class="dish-desc">Organic free-range chicken prepared in a rich, buttery traditional brown gravy.</p>
+                    </div>
+                </div>
+                <!-- Fish Raho -->
+                <div class="dish-card">
+                    <div class="dish-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80" alt="Fish Raho" class="dish-img">
+                    </div>
+                    <div class="dish-info">
+                        <h3 class="dish-title">Fish Raho</h3>
+                        <p class="dish-desc">Freshly sourced Raho fish marinated in local spices and crispy fried to golden perfection.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-us" id="why-us">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Unmatched Experience</span>
+                <h2 class="section-title">Why Choose Us</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-pepper-hot fa-2x"></i></div>
+                    <h3>Authentic Balochi Recipes</h3>
+                    <p>Passed down through generations, our unique spice blends reflect real regional culinary heritage.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-leaf fa-2x"></i></div>
+                    <h3>Fresh Ingredients</h3>
+                    <p>We source premium, organic meats and fresh locally grounded spices to ensure the highest standards.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-fire fa-2x"></i></div>
+                    <h3>Traditional Cooking</h3>
+                    <p>Prepared over wood fire embers and authentic brick tandoors for that perfect smokiness.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-award fa-2x"></i></div>
+                    <h3>Premium Taste</h3>
+                    <p>Our commitment to rich, original flavors makes every dining experience truly unforgettable.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-users fa-2x"></i></div>
+                    <h3>Family-Friendly Environment</h3>
+                    <p>A welcoming, luxury interior setting with low-seating arrangements and private family halls.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-bell fa-2x"></i></div>
+                    <h3>Quality Service</h3>
+                    <p>Experience the legendary hospitality of Balochistan with our quick, courteous service staff.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Contact Preview Section -->
+    <section id="contact-preview">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Join Us Today</span>
+                <h2 class="section-title">Contact & Location</h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fa-solid fa-map-location-dot fa-2x"></i></div>
+                        <div class="contact-details">
+                            <h3>Address</h3>
+                            <p>Brohi Restaurant BBQ, C Street, Latifabad Unit 6, Latifabad, Hyderabad, 71000, Pakistan</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fa-solid fa-phone fa-2x"></i></div>
+                        <div class="contact-details">
+                            <h3>Phone</h3>
+                            <p>+92 300 1234567</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fa-brands fa-whatsapp fa-2x"></i></div>
+                        <div class="contact-details">
+                            <h3>WhatsApp</h3>
+                            <p>+92 300 7654321</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <!-- Map Preview Placeholder or Static Map Embed -->
+                    <div class="map-container" style="margin-top:0;">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3604.835160803407!2d68.34960309999999!3d25.3768822!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x394c70a0df6504a7%3A0xc4802c63eb1e0dbb!2sLatifabad%20Unit%206%20Latifabad%2C%20Hyderabad%2C%20Sindh%2C%20Pakistan!5e0!3m2!1sen!2s!4v1680000000000!5m2!1sen!2s" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/923007654321" class="whatsapp-float" target="_blank" aria-label="Chat with us on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h2>Brohi Balochistan</h2>
+                <p>Enjoy the rich texture of authentic slow-roasted meats, premium curries, and fire-grilled BBQ plates crafted by regional chefs.</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="admin.html">Admin Console</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Opening Hours</h3>
+                <ul>
+                    <li>Monday - Thursday: 4:00 PM - 1:00 AM</li>
+                    <li>Friday - Sunday: 12:00 PM - 2:00 AM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Brohi Balochistan Restaurant. All Rights Reserved. Designed for Authentic Tastes.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
